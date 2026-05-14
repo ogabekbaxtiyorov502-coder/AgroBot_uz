@@ -1,6 +1,6 @@
 import { Telegraf, Markup, Context } from "telegraf";
 import { crops, getCropById, getVarietyById } from "./data/crops";
-import { getDiseasesByCrop } from "./data/diseases";
+import { getDiseasesByCrop, WARNING_UZ, WARNING_CY } from "./data/diseases";
 import { logger } from "./lib/logger";
 
 const token = process.env.TELEGRAM_BOT_TOKEN;
@@ -186,56 +186,114 @@ bot.action(/^variety:(.+)$/, async (ctx) => {
   });
 });
 
-bot.action(/^diseases:([^:]+):(.+)$/, async (ctx) => {
+const DISEASES_PAGE_SIZE = 3;
+
+bot.action(/^diseases:([^:]+):([^:]+):(\d+)$/, async (ctx) => {
   const cropId = ctx.match[1];
   const varietyId = ctx.match[2];
+  const page = parseInt(ctx.match[3], 10);
+  await ctx.answerCbQuery();
+  await sendDiseasesPage(ctx, cropId, varietyId, page);
+});
+
+bot.action(/^diseases:([^:]+):([^:]+)$/, async (ctx) => {
+  const cropId = ctx.match[1];
+  const varietyId = ctx.match[2];
+  await ctx.answerCbQuery();
+  await sendDiseasesPage(ctx, cropId, varietyId, 0);
+});
+
+async function sendDiseasesPage(
+  ctx: Context,
+  cropId: string,
+  varietyId: string,
+  page: number
+) {
   const lang = getLang(ctx);
   const crop = getCropById(cropId);
   const diseases = getDiseasesByCrop(cropId);
 
-  if (!crop) {
-    await ctx.answerCbQuery("Topilmadi");
-    return;
-  }
+  if (!crop) return;
 
-  await ctx.answerCbQuery();
-
+  const totalPages = Math.ceil(diseases.length / DISEASES_PAGE_SIZE);
+  const start = page * DISEASES_PAGE_SIZE;
+  const slice = diseases.slice(start, start + DISEASES_PAGE_SIZE);
   const cropName = lang === "uz" ? crop.nameUz : crop.nameCy;
+  const warning = lang === "uz" ? WARNING_UZ : WARNING_CY;
 
   let text = t(
     lang,
-    `🦠 *${cropName} kasalliklari va davolash usullari:*\n\n`,
-    `🦠 *${cropName} касалликлари ва даволаш усуллари:*\n\n`
+    `🦠 *${cropName} — Kasallik va Hasharotlar*\n_(${start + 1}–${Math.min(start + DISEASES_PAGE_SIZE, diseases.length)} / ${diseases.length} ta)_\n\n`,
+    `🦠 *${cropName} — Касаллик ва Ҳашаротлар*\n_(${start + 1}–${Math.min(start + DISEASES_PAGE_SIZE, diseases.length)} / ${diseases.length} та)_\n\n`
   );
 
-  diseases.forEach((d, i) => {
+  slice.forEach((d, i) => {
+    const num = start + i + 1;
     const name = lang === "uz" ? d.name : d.nameCy;
     const symptoms = lang === "uz" ? d.symptoms : d.symptomsCy;
-    const treatment = lang === "uz" ? d.treatment : d.treatmentCy;
+    const dosage = lang === "uz" ? d.dosage : d.dosageCy;
+    const time = lang === "uz" ? d.time : d.timeCy;
+    const appType = `[${d.applicationType}]`;
 
-    text += `*${i + 1}. ${name}*\n`;
-    text += t(lang, `🔴 *Belgilari:* ${symptoms}\n`, `🔴 *Белгилари:* ${symptoms}\n`);
-    text += t(lang, `💊 *Davolash:* ${treatment}\n\n`, `💊 *Даволаш:* ${treatment}\n\n`);
+    text += `*${num}\\. ${escMd(name)}*\n`;
+    text += t(lang,
+      `🔴 *Belgi:* ${escMd(symptoms)}\n`,
+      `🔴 *Белги:* ${escMd(symptoms)}\n`
+    );
+    text += `💊 *${escMd(d.medicine)}*\n`;
+    text += `🧪 *${appType}* — ${escMd(dosage)}\n`;
+    text += t(lang,
+      `⏰ *Vaqt:* ${escMd(time)}\n`,
+      `⏰ *Вақт:* ${escMd(time)}\n`
+    );
+    text += `\n`;
   });
+
+  text += escMd(warning);
+
+  const navButtons: ReturnType<typeof Markup.button.callback>[] = [];
+  if (page > 0) {
+    navButtons.push(
+      Markup.button.callback(
+        t(lang, "◀️ Oldingi", "◀️ Олдинги"),
+        `diseases:${cropId}:${varietyId}:${page - 1}`
+      )
+    );
+  }
+  if (page < totalPages - 1) {
+    navButtons.push(
+      Markup.button.callback(
+        t(lang, "Keyingi ▶️", "Кейинги ▶️"),
+        `diseases:${cropId}:${varietyId}:${page + 1}`
+      )
+    );
+  }
+
+  const keyboard = Markup.inlineKeyboard([
+    ...(navButtons.length ? [navButtons] : []),
+    [
+      Markup.button.callback(
+        t(lang, "◀️ Navga qaytish", "◀️ Навга қайтиш"),
+        `variety:${varietyId}`
+      ),
+    ],
+    [
+      Markup.button.callback(
+        t(lang, "🏠 Bosh menyu", "🏠 Бош меню"),
+        "back_to_crops"
+      ),
+    ],
+  ]);
 
   await ctx.editMessageText(text, {
-    parse_mode: "Markdown",
-    ...Markup.inlineKeyboard([
-      [
-        Markup.button.callback(
-          t(lang, "◀️ Navga qaytish", "◀️ Навга қайтиш"),
-          `variety:${varietyId}`
-        ),
-      ],
-      [
-        Markup.button.callback(
-          t(lang, "🏠 Bosh menyu", "🏠 Бош меню"),
-          "back_to_crops"
-        ),
-      ],
-    ]),
+    parse_mode: "MarkdownV2",
+    ...keyboard,
   });
-});
+}
+
+function escMd(text: string): string {
+  return text.replace(/[_*[\]()~`>#+\-=|{}.!\\]/g, "\\$&");
+}
 
 bot.on("message", async (ctx) => {
   const lang = getLang(ctx);
