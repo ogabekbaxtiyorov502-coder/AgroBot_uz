@@ -1,45 +1,55 @@
-# [Project name]
+# Ekin Bot
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+O'zbekistonda qishloq xo'jaligi ekinlari (tarvuz, qovun, pomidor, bodring) bo'yicha ma'lumot beruvchi Telegram bot.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/api-server run dev` — API server va Telegram botni ishga tushirish (port 3000)
+- `pnpm run typecheck` — to'liq typecheck
+- `pnpm run build` — typecheck + build
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
 - API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Telegram Bot: Telegraf 4
+- Build: esbuild (ESM bundle)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/api-server/src/bot.ts` — Telegraf bot asosiy mantig'i
+- `artifacts/api-server/src/data/crops.ts` — Ekinlar va navlar ma'lumotlari (4 ekin × 20 nav)
+- `artifacts/api-server/src/data/diseases.ts` — Kasalliklar va davolash usullari
+- `artifacts/api-server/src/index.ts` — Server entry point (PORT default: 3000)
+
+## Bot xususiyatlari
+
+1. `/start` — Til tanlash (O'zbek Lotin / Ўзбек Кирил)
+2. 4 ta ekin: TARVUZ 🍉, QOVUN 🍈, POMIDOR 🍅, BODRING 🥒
+3. Har bir ekin uchun 20 ta nav (Inline tugmalar)
+4. Nav tanlaganda: tavsif, og'irlik, pishish muddati, ta'm, saqlash muddati
+5. "Kasalliklar va Davolash" tugmasi — 5 ta asosiy kasallik va davolash usullari
+
+## Render.com deployment
+
+- Build command: `pnpm --filter @workspace/api-server run build`
+- Start command: `node --enable-source-maps ./artifacts/api-server/dist/index.mjs`
+- Environment variable: `TELEGRAM_BOT_TOKEN` — Telegram bot tokeni (@BotFather dan)
+- Port: Render.com avtomatik `PORT` o'rnatadi (default: 3000)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Telegraf polling rejimida ishlaydi (webhook o'rniga) — sodda deployment uchun
+- Foydalanuvchi tili `Map<userId, lang>` da saqlanadi — in-memory, tez va sodda
+- Ma'lumotlar statik TypeScript fayllarda — DB shart emas
+- Express server va Telegraf bir jarayonda parallel ishlaydi
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Til: O'zbek (Lotin) va Ўзбек (Кирил) ikki tilli interfeys
+- Navlar soni: har bir ekin uchun 20 ta
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- `TELEGRAM_BOT_TOKEN` muhit o'zgaruvchisi bo'lmasa server to'xtaydi
+- Bir vaqtda bir polling instance ishlashi kerak (ikki instance bo'lsa xato beradi)
