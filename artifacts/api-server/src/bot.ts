@@ -186,6 +186,10 @@ bot.action(/^variety:(.+)$/, async (ctx) => {
 // ─── Diseases ─────────────────────────────────────────────────────────────────
 const DISEASES_PAGE_SIZE = 3;
 
+function escHtml(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
 bot.action(/^diseases:([^:]+):([^:]+):(\d+)$/, async (ctx) => {
   await ctx.answerCbQuery();
   await sendDiseasesPage(ctx, ctx.match[1], ctx.match[2], parseInt(ctx.match[3], 10));
@@ -205,40 +209,66 @@ async function sendDiseasesPage(ctx: Context, cropId: string, varietyId: string,
   const totalPages = Math.ceil(diseases.length / DISEASES_PAGE_SIZE);
   const start = page * DISEASES_PAGE_SIZE;
   const slice = diseases.slice(start, start + DISEASES_PAGE_SIZE);
-  const cropName = lang === "uz" ? crop.nameUz : crop.nameCy;
-  const warning = lang === "uz" ? WARNING_UZ : WARNING_CY;
+  const cropName = escHtml(lang === "uz" ? crop.nameUz : crop.nameCy);
+  const warning = escHtml(lang === "uz" ? WARNING_UZ : WARNING_CY);
+  const total = diseases.length;
+  const end = Math.min(start + DISEASES_PAGE_SIZE, total);
 
-  let text = t(
+  const header = t(
     lang,
-    `🦠 *${cropName} — Kasallik va Hasharotlar*\n_(${start + 1}–${Math.min(start + DISEASES_PAGE_SIZE, diseases.length)} / ${diseases.length} ta)_\n\n`,
-    `🦠 *${cropName} — Касаллик ва Ҳашаротлар*\n_(${start + 1}–${Math.min(start + DISEASES_PAGE_SIZE, diseases.length)} / ${diseases.length} та)_\n\n`
+    `🦠 <b>${cropName} — Kasallik va Hasharotlar</b>\n<i>(${start + 1}–${end} / ${total} ta)</i>\n\n`,
+    `🦠 <b>${cropName} — Касаллик ва Ҳашаротлар</b>\n<i>(${start + 1}–${end} / ${total} та)</i>\n\n`
   );
+
+  let text = header;
 
   slice.forEach((d, i) => {
     const num = start + i + 1;
-    const name = lang === "uz" ? d.name : d.nameCy;
-    const symptoms = lang === "uz" ? d.symptoms : d.symptomsCy;
-    const dosage = lang === "uz" ? d.dosage : d.dosageCy;
-    const time = lang === "uz" ? d.time : d.timeCy;
-    text += `*${num}\\. ${escMd(name)}*\n`;
-    text += t(lang, `🔴 *Belgi:* ${escMd(symptoms)}\n`, `🔴 *Белги:* ${escMd(symptoms)}\n`);
-    text += `💊 *${escMd(d.medicine)}*\n`;
-    text += `🧪 *\\[${d.applicationType}\\]* — ${escMd(dosage)}\n`;
-    text += t(lang, `⏰ *Vaqt:* ${escMd(time)}\n`, `⏰ *Вақт:* ${escMd(time)}\n`);
+    const name = escHtml(lang === "uz" ? d.name : d.nameCy);
+    const symptoms = escHtml(lang === "uz" ? d.symptoms : d.symptomsCy);
+    const dosage = escHtml(lang === "uz" ? d.dosage : d.dosageCy);
+    const time = escHtml(lang === "uz" ? d.time : d.timeCy);
+    const medicine = escHtml(d.medicine);
+    const appType = d.applicationType;
+
+    text += `<b>${num}. ${name}</b>\n`;
+    text += t(lang,
+      `🔴 <b>Belgi:</b> ${symptoms}\n`,
+      `🔴 <b>Белги:</b> ${symptoms}\n`
+    );
+    text += `💊 <b>${medicine}</b>\n`;
+    text += `🧪 <b>[${appType}]</b> — ${dosage}\n`;
+    text += t(lang,
+      `⏰ <b>Vaqt:</b> ${time}\n`,
+      `⏰ <b>Вақт:</b> ${time}\n`
+    );
     text += `\n`;
   });
 
-  text += escMd(warning);
+  text += `<i>${warning}</i>`;
 
   const navBtns: ReturnType<typeof Markup.button.callback>[] = [];
-  if (page > 0) navBtns.push(Markup.button.callback(t(lang, "◀️ Oldingi", "◀️ Олдинги"), `diseases:${cropId}:${varietyId}:${page - 1}`));
-  if (page < totalPages - 1) navBtns.push(Markup.button.callback(t(lang, "Keyingi ▶️", "Кейинги ▶️"), `diseases:${cropId}:${varietyId}:${page + 1}`));
+  if (page > 0) {
+    navBtns.push(Markup.button.callback(
+      t(lang, "◀️ Oldingi", "◀️ Олдинги"),
+      `diseases:${cropId}:${varietyId}:${page - 1}`
+    ));
+  }
+  if (page < totalPages - 1) {
+    navBtns.push(Markup.button.callback(
+      t(lang, "Keyingi ▶️", "Кейинги ▶️"),
+      `diseases:${cropId}:${varietyId}:${page + 1}`
+    ));
+  }
 
   await ctx.editMessageText(text, {
-    parse_mode: "MarkdownV2",
+    parse_mode: "HTML",
     ...Markup.inlineKeyboard([
       ...(navBtns.length ? [navBtns] : []),
-      [Markup.button.callback(t(lang, "◀️ Navga qaytish", "◀️ Навга қайтиш"), `variety:${varietyId}`)],
+      [Markup.button.callback(
+        t(lang, "◀️ Navga qaytish", "◀️ Навга қайтиш"),
+        `variety:${varietyId}`
+      )],
       [backToMainBtn(lang)],
     ]),
   });
