@@ -1049,6 +1049,522 @@ export const diseasesByCrop: Record<string, Disease[]> = {
       timeCy: "Соат 07:00–09:00",
     },
   ],
+
+  kartoshka: [
+    {
+      id: "k1",
+      name: "Ko'k qo'ng'iz (Kolorado qo'ng'izi)",
+      nameCy: "Кўк қўнғиз (Колорадо қўнғизи)",
+      symptoms:
+        "Barglar kemirilib tugatiladi. Sariq-qora chiziqli qo'ng'iz va qizil lichinkalar ko'rinadi. Zo'r shikast — 1 hafta ichida barcha barglarni yo'q qilishi mumkin.",
+      symptomsCy:
+        "Баргlar кемирилиб тугатилади. Сариқ-қора чизиқли қўнғиз ва қизил личинкалар кўринади. Зўр шикаст — 1 ҳафта ичида барча barglarni yo'q qilishi mumkin.",
+      medicine: "KONFIDOR 200 SL (Imidakloprid) yoki AKTARA 25 WG",
+      applicationType: "PURKASH",
+      dosage:
+        "KONFIDOR: 1 ml ni 5 litr suvga eritib purkang. 10–14 kunda bir marta, 2 marta. AKTARA: 1.2 g ni 6 litr suvga eritib purkang.",
+      dosageCy:
+        "KONFIDOR: 1 ml ni 5 litr suvga eritib purkang. 10–14 кунда бир марта, 2 марта. AKTARA: 1.2 g ni 6 litr suvga eritib purkang.",
+      time: "Soat 07:00–09:00 yoki 18:00 dan keyin (ari faol bo'lmaganda)",
+      timeCy: "Соат 07:00–09:00 ёки 18:00 дан кейин (ари фаол бўлмаганда)",
+    },
+    {
+      id: "k2",
+      name: "Fitoftor (Kartoshka o'ti kasalligi)",
+      nameCy: "Фитофтор (Картошка ўти касаллиги)",
+      symptoms:
+        "Barg va poyada qo'ng'ir-qora nam dog'lar. Namlik bo'lsa tez tarqaladi. Tugunaklarda ham qo'ng'ir chirishlik boshlanadi. Kech kartoshka hosili uchun eng xavfli kasallik.",
+      symptomsCy:
+        "Барг ва поядa қўнғир-қора нам доғлар. Намлик бўлса тез тарқалади. Туганakларда ҳам қўнғир чиришлик бошланади.",
+      medicine: "RIDOMIL GOLD MZ 68 WG yoki INFINITO 687.5 SC",
+      applicationType: "PURKASH",
+      dosage:
+        "RIDOMIL GOLD: 25 g ni 10 litr suvga eritib purkang. 7–10 kunda bir marta, gullashgacha 3–4 marta takrorlang.",
+      dosageCy:
+        "RIDOMIL GOLD: 25 g ni 10 litr suvga eritib purkang. 7–10 кунda бир марта, гуллашгача 3–4 марта такрорланг.",
+      time: "Soat 06:00–08:00 yoki 18:00 dan keyin",
+      timeCy: "Соат 06:00–08:00 ёки 18:00 дан кейин",
+    },
+    {
+      id: "k3",
+      name: "Alternarioz (Erta qo'ng'ir dog')",
+      nameCy: "Альтернариоз (Эрта қўнғир доғ)",
+      symptoms:
+        "Barglarda dumaloq, qo'ng'ir, konsentrik halqali dog'lar. Quruq issiq havoda tez tarqaladi. Hosil 20–30% kamayishi mumkin. Avval pastki barglardan boshlanadi.",
+      symptomsCy:
+        "Barглarda dumaloq, qo'ng'ir, konsentrik halqali doglar. Quruq issiq havoda tez tarqaladi. Ҳосил 20–30% kamayishi mumkin.",
+      medicine: "SCORE 250 EC (Difenokonazol) yoki RIDOMIL GOLD MZ",
+      applicationType: "PURKASH",
+      dosage:
+        "SCORE: 0.5 ml ni 5 litr suvga eritib purkang. 10–12 kunda bir marta, 2–3 marta takrorlang.",
+      dosageCy:
+        "SCORE: 0.5 ml ni 5 litr suvga eritib purkang. 10–12 кунда бир марта, 2–3 марта такрорланг.",
+      time: "Soat 06:00–08:00 yoki 18:00 dan keyin",
+      timeCy: "Соат 06:00–08:00 ёки 18:00 дан кейин",
+    },
+    {
+      id: "k4",
+      name: "Fuzarioz so'lishi",
+      nameCy: "Фузариоз сўлиши",
+      symptoms:
+        "O'simlik asta-sekin so'laydi, barglar sariq va burishadi. Poya kesib ko'rilsa, ichida qo'ng'ir rang ko'rinadi. Tugunaklarda qo'ng'ir chirishlik. Issiq va nam tuproqda ko'payadi.",
+      symptomsCy:
+        "Ўсимлик аста-секин сўлайди, баргlar сариқ ва буришади. Поя кесиб кўрилса, ичида қўнғир ранг кўринади. Туganakларда қўнғир чиришлик.",
+      medicine: "PREVICUR ENERGY (Propamokarb) yoki FUNDAZOL 50 WP",
+      applicationType: "OQIZISH",
+      dosage:
+        "PREVICUR: 3 ml ni 1 litr suvga eritib, 1 tup asosiga 200–300 ml quyish. Ekishdan oldin va birinchi belgilarda.",
+      dosageCy:
+        "PREVICUR: 3 ml ni 1 litr suvga eritib, 1 tup asosiga 200–300 ml quyish. Ekishdan oldin va birinchi belgilarda.",
+      time: "Soat 07:00–10:00",
+      timeCy: "Соат 07:00–10:00",
+    },
+    {
+      id: "k5",
+      name: "Rizoktoniyoz (Qora po'stloq)",
+      nameCy: "Ризоктониоз (Қора пўстлоқ)",
+      symptoms:
+        "Urug' tugunaklarda qora dog'lar, ko'chat poyasida qo'ng'ir-qora chirish. Ko'chatlar nobud bo'ladi yoki zaif o'sadi. Tugunak yuzasida qora qozonliklar paydo bo'ladi.",
+      symptomsCy:
+        "Уруғ туganaklarda қора доғлар, кўчат поясида қўнғир-қора чириш. Кўчатлар nobud bo'ladi yoki zaif o'sadi.",
+      medicine: "MAXIM XL 035 FS yoki CELEST EXTRA 050 FS",
+      applicationType: "OQIZISH",
+      dosage:
+        "Ekishdan oldin urug' tugunaklarni MAXIM XL (10 ml ni 100 ml suvga eritib) eritmasiga botirib quritish. Tuproqqa: PREVICUR 3 ml / litr.",
+      dosageCy:
+        "Ekishdan oldin urug' tugunaklarni MAXIM XL (10 ml ni 100 ml suvga eritib) eritmasiga botirib quritish.",
+      time: "Ekishdan 1–2 kun oldin urug'ni ishlov berish",
+      timeCy: "Ekishdan 1–2 kun oldin urug'ni ishlov berish",
+    },
+    {
+      id: "k6",
+      name: "Oddiy qozonlik (Common Scab)",
+      nameCy: "Оддий қозонлик (Common Scab)",
+      symptoms:
+        "Tugunak yuzasida qo'pol, qo'ng'ir qozonlik dog'lar. Sifatni pasaytiradi, lekin hosil miqdoriga ta'siri kam. Ishqoriy tuproqda ko'proq uchraydi.",
+      symptomsCy:
+        "Туганак юзасида қўпол, қўнғир қозонлик доғлар. Сифатни пасайтиради, лекин ҳосил миqdoriga ta'siri kam. Ишқорий тупроқда кўпроқ учрайди.",
+      medicine: "Tuproqni nordonlashtirish (pH 5.0–5.5) + CELEST EXTRA urug' ishlov",
+      applicationType: "OQIZISH",
+      dosage:
+        "Tuproqqa kolloidal oltingugurt 30–50 kg/ga soling, pH ni 5.0–5.5 ga tushiring. Urug'ni CELEST EXTRA bilan ishlov bering.",
+      dosageCy:
+        "Тупроқqa коллоidal олтингугурт 30–50 kg/ga soling, pH ni 5.0–5.5 ga tushiring. Уруғni CELEST EXTRA bilan ishlov bering.",
+      time: "Tuproq tayyorlash davrida (ekishdan 2–3 hafta oldin)",
+      timeCy: "Тупроқ тайёрлаш davrida (ekishdan 2–3 hafta oldin)",
+    },
+    {
+      id: "k7",
+      name: "Simqurt (Wireworm — Agriotes)",
+      nameCy: "Симқурт (Wireworm — Agriotes)",
+      symptoms:
+        "Tugunaklar ichida tor tuynuklar — simqurt kemirgan izlar. Nobud bo'lgan ko'chatlar. Tuproq o'tlaridagi lichinkalar 3–5 yil yashaydigan va yildan yilga ko'payadigan zararkunanda.",
+      symptomsCy:
+        "Туganaklар ичида тор туйнуклар — симқурт кемирган изlar. Nobud bo'lgan ko'chatlar. Tупроқ ўтларидаги личинкалар.",
+      medicine: "FORCE 1.5 G (Teflutrin) yoki BAZUDIN 10 G",
+      applicationType: "OQIZISH",
+      dosage:
+        "FORCE 1.5 G: 5–6 kg/ga miqdorida tuproqqa sepib, shudgor bilan 10–15 sm chuqurlikka yoying. Ekishdan oldin.",
+      dosageCy:
+        "FORCE 1.5 G: 5–6 kg/ga miqdorida tупроқqa sepib, shudgor bilan 10–15 sm chuqurlikka yoying. Ekishdan oldin.",
+      time: "Ekishdan oldin tuproqni tayyorlash davrida",
+      timeCy: "Ekishdan oldin tупроқni tayyorlash davrida",
+    },
+    {
+      id: "k8",
+      name: "Kartoshka shirasi (Aphids)",
+      nameCy: "Картошка шираси (Aphids)",
+      symptoms:
+        "Barglar ostida mayda yashil yoki qora hasharotlar. Barglar burishib, qorayib qoladi. MUHIM: shira PVY va PLRV viruslarini tarqatadi — bu ko'chat sifatini yo'q qiladi.",
+      symptomsCy:
+        "Баргlar остида майда яшил ёки қора ҳашаротlar. Баргlar буришиб, қорайиб қолади. МУҲИМ: шира PVY ва PLRV вирусlarini tarqatadi.",
+      medicine: "AKTARA 25 WG yoki MOSPILAN 20 SP",
+      applicationType: "PURKASH",
+      dosage:
+        "AKTARA: 0.8 g ni 10 litr suvga eritib purkang. 10–14 kunda bir marta, 2 marta. Virus tarqalishini oldini olish uchun erta qo'llaning.",
+      dosageCy:
+        "AKTARA: 0.8 g ni 10 litr suvga eritib purkang. 10–14 кунда бир марта, 2 марта.",
+      time: "Soat 07:00–09:00 yoki 18:00 dan keyin",
+      timeCy: "Соат 07:00–09:00 ёки 18:00 дан кейин",
+    },
+    {
+      id: "k9",
+      name: "Ko'k chirishlik (Black Leg — Pektobakteriya)",
+      nameCy: "Кўк чиришлик (Black Leg — Пектобактерия)",
+      symptoms:
+        "Poya asosi qorayib, chiriydi. Ko'chat yiqilib qoladi. Yoqimsiz hid. Nam havoda tez tarqaladi. Tugunaklarda ham yumshoq chirish boshlanadi.",
+      symptomsCy:
+        "Поя асоси қорайиб, чирийди. Кўчат йиқилиб қолади. Ёқимсиз ҳид. Нам ҳавода тез тарқалади.",
+      medicine: "COPPER OXYCHLORIDE 50 WP (Mis vodorod) yoki FITOLAVIN",
+      applicationType: "PURKASH",
+      dosage:
+        "MIS OKSIXLORID: 30 g ni 10 litr suvga eritib purkang. Kasallik birinchi belgilarida, 7–10 kunda bir marta, 2–3 marta.",
+      dosageCy:
+        "МИС ОКСИХЛОРИД: 30 g ni 10 litr suvga eritib purkang. Kasallik birinchi belgilarida, 7–10 кунда бир марта.",
+      time: "Soat 08:00–10:00, quruq havoda",
+      timeCy: "Соат 08:00–10:00, қуруқ ҳавода",
+    },
+    {
+      id: "k10",
+      name: "Kartoshka nematodasi (PCN — Globodera)",
+      nameCy: "Картошка нематодаси (PCN — Globodera)",
+      symptoms:
+        "O'simlik susayib, sariqlanib so'laydi. Ildizda mayda sariq-jigarrang sistallar. Hosil 50–80% kamayadi. Karantinli zararkunanda — topilsa, XDSX ga xabar bering.",
+      symptomsCy:
+        "Ўсimlik susayib, sariqlanib so'laydi. Ildizda mayda sariқ-jigarrang sistalar. Ҳосил 50–80% kamayadi. Karantinli zararkunanda.",
+      medicine: "NEMATOFAGIN (biologik) yoki VYDATE 10 G (Oksamil)",
+      applicationType: "OQIZISH",
+      dosage:
+        "VYDATE 10 G: 30–40 kg/ga miqdorida tuproqqa solib shudgor qiling, ekishdan 2 hafta oldin. Keyin nematodaga chidamli nav tanlang.",
+      dosageCy:
+        "VYDATE 10 G: 30–40 kg/ga miqdorida tупроқqa solib shudgor qiling, ekishdan 2 hafta oldin.",
+      time: "Ekishdan 2 hafta oldin",
+      timeCy: "Ekishdan 2 ҳафта oldin",
+    },
+    {
+      id: "k11",
+      name: "Kartoshka tripsi",
+      nameCy: "Картошка трипси",
+      symptoms:
+        "Barglarda kumush rangli chiziqlar va dog'lar. Barglar qavaradi, deformatsiyalanadi. Tripsi barg tagida yashaydi, ko'z bilan zo'rg'a ko'rinadi. Nam havoda ko'payadi.",
+      symptomsCy:
+        "Barglarda kumush rangli чизиқлар ва доғлар. Баргlar qavaradi, deformatsiyalanadi. Трипси barg tagida yashaydi.",
+      medicine: "KARATE ZEON 050 CS yoki SPINTOR 240 SC",
+      applicationType: "PURKASH",
+      dosage:
+        "KARATE ZEON: 1 ml ni 10 litr suvga eritib purkang. 7–10 kunda bir marta, 2 marta.",
+      dosageCy:
+        "KARATE ZEON: 1 ml ni 10 litr suvga eritib purkang. 7–10 кунда бир марта, 2 марта.",
+      time: "Soat 07:00–09:00 yoki 18:00 dan keyin",
+      timeCy: "Соат 07:00–09:00 ёки 18:00 дан кейин",
+    },
+    {
+      id: "k12",
+      name: "Kumushsimon qozonlik (Silver Scurf)",
+      nameCy: "Кумушсимон қозонлик (Silver Scurf)",
+      symptoms:
+        "Tugunak yuzasida kumush rangli, yorug'likda yaltirab ko'rinadigan dog'lar. Saqlash paytida ko'payadi. Asosan ko'rinish sifatiga ta'sir qiladi.",
+      symptomsCy:
+        "Туганак юзасида кумуш рангли, ёруғlikda yaltirab ko'rinadigan doglar. Saqlash paytida ko'payadi.",
+      medicine: "MONCEREN 25 WP (Pensilkuron) yoki MAXIM XL 035 FS",
+      applicationType: "OQIZISH",
+      dosage:
+        "Ekishdan oldin urug' tugunaklarni MAXIM XL (10 ml / 100 ml suv) eritmasiga botirib quritish. Saqlashdan oldin ham ishlov bering.",
+      dosageCy:
+        "Ekishdan oldin urug' туganaklarni MAXIM XL (10 ml / 100 ml suv) eritmasiga botirib quritish.",
+      time: "Ekishdan 1–2 kun oldin urug'ni ishlov berish",
+      timeCy: "Ekishdan 1–2 кун oldin urug'ni ishlov berish",
+    },
+    {
+      id: "k13",
+      name: "PVY virusi (Kartoshka Y virusi)",
+      nameCy: "PVY вируси (Картошка Y вируси)",
+      symptoms:
+        "Barglar mozaik — sariq va yashil arlashgan. Barglar burishib, qorayib qoladi. Hosil 50% kamayishi mumkin. ASOSIY tarqatuvchi: shira. Kasal o'simliklarni darhol olib tashlang.",
+      symptomsCy:
+        "Баргlar мозаик — сариқ ва яшил аралашган. Баргlar буришиб, қорайиб қолади. Ҳосил 50% камайиши мумкин. АСОСИЙ тарқатувчи: шира.",
+      medicine: "Oldini olish: AKTARA bilan shiraga qarshi kurash",
+      applicationType: "PURKASH",
+      dosage:
+        "AKTARA 25 WG: 0.8 g ni 10 litr suvga eritib, shira paydo bo'lishi bilan darhol purkang. Kasal o'simliklarni yo'q qiling — dori yo'q.",
+      dosageCy:
+        "AKTARA 25 WG: 0.8 g ni 10 litr suvga eritib, shira paydo bo'lishi bilan darhol purkang. Kasal ўsimliklарни йўқ қилинг — дори йўқ.",
+      time: "Shiraga qarshi: soat 07:00–09:00 yoki 18:00 dan keyin",
+      timeCy: "Shiraga qarshi: soat 07:00–09:00 ёки 18:00 дан кейин",
+    },
+    {
+      id: "k14",
+      name: "Fitoftora tugunak chirishi",
+      nameCy: "Фитофтора туганак чириши",
+      symptoms:
+        "Tugunaklar ichida qo'ng'ir-qizil chirishlik. Saqlashda ko'payadi. Tashqaridan sog' ko'rinsa-da, ichida kasal. Yig'im-terim davrida fitoftor barg kasalligi bo'lsa, tugunaklar ham zararlangan bo'ladi.",
+      symptomsCy:
+        "Туganaкlar ичида қўнғир-қизил чиришlик. Saqlashda ko'payadi. Tashqaridan sog' ko'rinsa-da, ichida kasal.",
+      medicine: "INFINITO 687.5 SC yoki PROFILTIN (Fosetil-Al)",
+      applicationType: "PURKASH",
+      dosage:
+        "INFINITO: 1.2 litr/ga, yig'imdan 3 hafta oldin oxirgi purkash. Hosil yig'ishdan 2 hafta oldin tugunaklarni pishitish (ko'klamni kesish).",
+      dosageCy:
+        "INFINITO: 1.2 litr/ga, йиғимдан 3 ҳафта oldin oxirgi purkash. Ҳосил йиғishdan 2 ҳафта oldin туganaklarni pishitish.",
+      time: "Soat 07:00–09:00, yig'imdan 3–4 hafta oldin",
+      timeCy: "Соат 07:00–09:00, йиғимдан 3–4 ҳафта oldin",
+    },
+    {
+      id: "k15",
+      name: "Vertitsillyoz so'lishi",
+      nameCy: "Вертисиллёз сўлиши",
+      symptoms:
+        "Quyi barglar sariq-qo'ng'ir bo'lib qurib qoladi. Poyaning bir yoni so'lishi mumkin. Issiq va quruq sharoitda ko'payadi. Poya ichida qo'ng'ir rang ko'rinadi.",
+      symptomsCy:
+        "Quyi barglar sariқ-qo'ng'ir bo'lib qurib qoladi. Поyaninig bir yoni so'lishi mumkin. Иссиқ ва quruq sharoitda ko'payadi.",
+      medicine: "FUNDAZOL 50 WP (Benomil) yoki TOPSIN M 70 WP",
+      applicationType: "OQIZISH",
+      dosage:
+        "FUNDAZOL: 10 g ni 10 litr suvga eritib, tup asosiga 200–300 ml quyish. Birinchi belgilarda, 10–14 kunda bir marta, 2 marta.",
+      dosageCy:
+        "FUNDAZOL: 10 g ni 10 litr suvga eritib, tup asosiga 200–300 ml quyish. Birinchi belgilarda, 10–14 кунда бир марта.",
+      time: "Soat 07:00–10:00",
+      timeCy: "Соат 07:00–10:00",
+    },
+  ],
+
+  piyoz: [
+    {
+      id: "p1",
+      name: "Peronosporoz (Yolg'on unli shudring)",
+      nameCy: "Пероноспороз (Ёлғон унли шудринг)",
+      symptoms:
+        "Piyoz patlarida kulrang-binafsha qoplama. Patlar sariqlanib qurib qoladi. Nam va salqin havoda tez tarqaladi. Ko'kpat va urug'lik piyozda ayniqsa xavfli.",
+      symptomsCy:
+        "Пиёз патларида кулранг-бинафша қоплама. Патлар сарғайиб қуриб қолади. Нам ва салқин ҳавода тез тарқалади.",
+      medicine: "RIDOMIL GOLD MZ 68 WG yoki ACROBAT MZ WG",
+      applicationType: "PURKASH",
+      dosage:
+        "RIDOMIL GOLD: 25 g ni 10 litr suvga eritib purkang. 7–10 kunda bir marta, 3–4 marta takrorlang.",
+      dosageCy:
+        "RIDOMIL GOLD: 25 g ni 10 litr suvga eritib purkang. 7–10 кунда бир марта, 3–4 марта такрорланг.",
+      time: "Soat 06:00–08:00 yoki 18:00 dan keyin",
+      timeCy: "Соат 06:00–08:00 ёки 18:00 дан кейин",
+    },
+    {
+      id: "p2",
+      name: "Binafsha dog' (Purple Blotch — Alternaria)",
+      nameCy: "Бинафша доғ (Purple Blotch — Alternaria)",
+      symptoms:
+        "Piyoz patlarida binafsha-jigarrang dog'lar, keyinchalik qorayadi. Quruq issiq havoda ko'payadi. Dog' o'rtasida sariq-yashil halqa bo'ladi.",
+      symptomsCy:
+        "Пиёз патlarida binafsha-jigarrang doglar, keyinchalik qorayadi. Quruq issiq havoda ko'payadi.",
+      medicine: "SCORE 250 EC yoki ROVRAL 500 SC (Iprodion)",
+      applicationType: "PURKASH",
+      dosage:
+        "SCORE: 0.5 ml ni 5 litr suvga eritib purkang. 10 kunda bir marta, 2–3 marta.",
+      dosageCy:
+        "SCORE: 0.5 ml ni 5 litr suvga eritib purkang. 10 кунда бир марта, 2–3 марта.",
+      time: "Soat 06:00–08:00 yoki 18:00 dan keyin",
+      timeCy: "Соат 06:00–08:00 ёки 18:00 дан кейин",
+    },
+    {
+      id: "p3",
+      name: "Piyoz tripsi (Thrips tabaci)",
+      nameCy: "Пиёз трипси (Thrips tabaci)",
+      symptoms:
+        "Patlarda kumush-oq chiziqlar va dog'lar. Patlar bukilib deformatsiyalanadi. Tripsi barg tagida yashaydi. Quruq issiq havoda, yozda ko'payadi. Hosil sifatini pasaytiradi.",
+      symptomsCy:
+        "Патлarda кумуш-оқ чизиқлар ва доғлар. Патlар буkilib deformatsiyalanadi. Трипси barg tagida yashaydi.",
+      medicine: "SPINTOR 240 SC (Spinosad) yoki KARATE ZEON 050 CS",
+      applicationType: "PURKASH",
+      dosage:
+        "SPINTOR: 0.4 ml ni 10 litr suvga eritib purkang. 7–10 kunda bir marta, 2–3 marta. Navbatlashtiring.",
+      dosageCy:
+        "SPINTOR: 0.4 ml ni 10 litr suvga eritib purkang. 7–10 кунда бир марта, 2–3 марта. Навбатlashtiring.",
+      time: "Soat 07:00–09:00 yoki 18:00 dan keyin",
+      timeCy: "Соат 07:00–09:00 ёки 18:00 дан кейин",
+    },
+    {
+      id: "p4",
+      name: "Piyoz pashshasi (Onion Fly — Delia antiqua)",
+      nameCy: "Пиёз пашшаси (Onion Fly — Delia antiqua)",
+      symptoms:
+        "Ko'chatlar so'liydi, sariqlanadi, piyoz boshi chiriy boshlaydi. Piyoz boshini kesib ko'rilsa, ichida oq lichinkalar ko'rinadi. May-iyun oylarida eng faol.",
+      symptomsCy:
+        "Кўчатlar so'liydi, sariqlanadi, piyoz boshi chiriy boshlaydi. Пиёз boshini kesib ko'rilsa, ichida oq lichinkalar ko'rinadi.",
+      medicine: "DIAZINON 10 G yoki FORCE 1.5 G",
+      applicationType: "OQIZISH",
+      dosage:
+        "DIAZINON 10 G: 30 kg/ga miqdorida tuproqqa sochib, shudgor qiling. Ekishdan oldin. Yoki purkash uchun: KARATE ZEON 1 ml / 10 litr.",
+      dosageCy:
+        "DIAZINON 10 G: 30 kg/ga miqdorida tупроқqa sochib, shudgor qiling. Ekishdan oldin.",
+      time: "Tuproq ishlovida (ekishdan oldin), faol paytida purkash: soat 07:00–09:00",
+      timeCy: "Тупроқ ishlovида (ekishdan oldin), faol paytida purkash: soat 07:00–09:00",
+    },
+    {
+      id: "p5",
+      name: "Fuzarioz pastki chirishi",
+      nameCy: "Фузариоз пастки чириши",
+      symptoms:
+        "Piyoz boshining tubida yumshoq qo'ng'ir chirishlik. Patlar sariqlanib qurib qoladi. Saqlashda tez tarqaladi. Issiq va nam tuproqda faollashadi.",
+      symptomsCy:
+        "Пиёз boshining tubida yumshoq qo'ng'ir chirishlik. Патlар сарғайиб қуриб қолади. Saqlashda tez tarqaladi.",
+      medicine: "FUNDAZOL 50 WP yoki TOPSIN M 70 WP",
+      applicationType: "OQIZISH",
+      dosage:
+        "FUNDAZOL: 10 g ni 10 litr suvga eritib, tup asosiga 100–200 ml quyish. Birinchi belgilarda. Tuproqni quritirib ishlating.",
+      dosageCy:
+        "FUNDAZOL: 10 g ni 10 litr suvga eritib, tup asosiga 100–200 ml quyish. Birinchi belgilarda.",
+      time: "Soat 07:00–10:00",
+      timeCy: "Соат 07:00–10:00",
+    },
+    {
+      id: "p6",
+      name: "Piyoz shirasi (Onion Aphids)",
+      nameCy: "Пиёз шираси (Onion Aphids)",
+      symptoms:
+        "Patlarda mayda yashil yoki kulrang hasharotlar. Patlar burishadi, sariqlanadi. Shira viruslarni ham tarqatadi. Qurg'oqchilik davrida ko'payadi.",
+      symptomsCy:
+        "Патlarda mayda yashil ёки kulrang ҳашаrotlar. Патlар буришади, сарiqlanadi. Шira вирусlарni ҳам тарқатади.",
+      medicine: "AKTARA 25 WG yoki CONFIDOR 200 SL",
+      applicationType: "PURKASH",
+      dosage:
+        "AKTARA: 0.8 g ni 10 litr suvga eritib purkang. 10–14 kunda bir marta, 2 marta.",
+      dosageCy:
+        "AKTARA: 0.8 g ni 10 litr suvga eritib purkang. 10–14 кунда бир марта, 2 марта.",
+      time: "Soat 07:00–09:00 yoki 18:00 dan keyin",
+      timeCy: "Соат 07:00–09:00 ёки 18:00 дан кейин",
+    },
+    {
+      id: "p7",
+      name: "Unli shudring (Powdery Mildew)",
+      nameCy: "Унли шудринг (Powdery Mildew)",
+      symptoms:
+        "Patlarda oq un singari qoplama. Patlar sariqlanib qurib qoladi. Quruq issiq havoda ko'payadi. Piyozning ko'kpat sifatini pasaytiradi.",
+      symptomsCy:
+        "Патlarda оқ ун сингари қоплама. Патlар сарiylanib qurib qoladi. Quruq issiq havoda ko'payadi.",
+      medicine: "TOPAZ 100 EC yoki BAYLETON 25 WP",
+      applicationType: "PURKASH",
+      dosage:
+        "TOPAZ: 10 ml ni 10 litr suvga eritib purkang. 10–12 kunda bir marta, 2–3 marta.",
+      dosageCy:
+        "TOPAZ: 10 ml ni 10 litr suvga eritib purkang. 10–12 кунда бир марта, 2–3 марта.",
+      time: "Soat 06:00–08:00 yoki 18:00 dan keyin",
+      timeCy: "Соат 06:00–08:00 ёки 18:00 дан кейин",
+    },
+    {
+      id: "p8",
+      name: "Boychirik (Botrytis — Grey Mould)",
+      nameCy: "Бойчирик (Botrytis — Grey Mould)",
+      symptoms:
+        "Piyoz bo'yinida va patlarida kulrang-jigarrang yumshoq chirishlik. Saqlashda keng tarqaladi. Nam va salqin sharoitda (5–15°C) tez ko'payadi.",
+      symptomsCy:
+        "Пиёз бўйинида ва патlarida kulrang-jigarrang yumshoq chirishlik. Saqlashda keng tarqaladi. Нам ва salqin sharoitda tez ko'payadi.",
+      medicine: "SWITCH 62.5 WG yoki ROVRAL 500 SC",
+      applicationType: "PURKASH",
+      dosage:
+        "SWITCH: 0.8 g ni 10 litr suvga eritib purkang. Yig'im oldidan oxirgi purkash. Saqlashda: quruq va shamollatib saqlashtring.",
+      dosageCy:
+        "SWITCH: 0.8 g ni 10 litr suvga eritib purkang. Йиғим олдидан oxirgi purkash.",
+      time: "Soat 06:00–08:00, yig'imdan 2 hafta oldin",
+      timeCy: "Соат 06:00–08:00, йиғимдан 2 ҳафта oldin",
+    },
+    {
+      id: "p9",
+      name: "Bo'yin chirishlik (Neck Rot — Botrytis allii)",
+      nameCy: "Бўйин чиришлик (Neck Rot — Botrytis allii)",
+      symptoms:
+        "Yig'imdan keyin saqlash davrida bo'yin chirishlik. Yumshoq, suvsimon chirishlik bo'yindan boshlanadi. Yig'imni noto'g'ri quritganda yoki yuqori namlikda ko'payadi.",
+      symptomsCy:
+        "Йиғимдан keyin saqlash davrida bo'yin chirishlik. Yumshoq, suvsimon chirishlik bo'yindan boshlanadi.",
+      medicine: "ROVRAL 500 SC yoki SWITCH 62.5 WG (yig'imdan oldin)",
+      applicationType: "PURKASH",
+      dosage:
+        "Yig'imdan 3–4 hafta oldin: ROVRAL 1.5 ml ni 10 litr suvga eritib purkang. Yig'imdan keyin: 30–40 kun 25–30°C da quritish shart.",
+      dosageCy:
+        "Йиғимдан 3–4 ҳафта oldin: ROVRAL 1.5 ml ni 10 litr suvga eritib purkang. Йиғимдан keyin: 30–40 кун 25–30°C da quritish shart.",
+      time: "Soat 07:00–09:00, yig'imdan 3–4 hafta oldin",
+      timeCy: "Соат 07:00–09:00, йиғимдан 3–4 ҳафта oldin",
+    },
+    {
+      id: "p10",
+      name: "Piyoz kanalari (Bulb Mite — Aceria tulipae)",
+      nameCy: "Пиёз каналари (Bulb Mite — Aceria tulipae)",
+      symptoms:
+        "Piyoz boshi yuzasida kumush-oq qoplama va deformatsiya. O'simliklar zaif o'sadi. Ko'z bilan ko'rinmaydi — lupa kerak. Saqlash davrida ko'payadi.",
+      symptomsCy:
+        "Пиёз boshi юзасида кумуш-оқ қоплама ва деформация. Ўsimliklar zaif o'sadi. Кўз bilаn ko'rinmaydi — lupa kerak.",
+      medicine: "VERTIMEK 1.8 EC yoki APOLLO 500 SC",
+      applicationType: "OQIZISH",
+      dosage:
+        "VERTIMEK: 1 ml ni 5 litr suvga eritib, 1 kv.m ga 0.5 litr eritma quyish. 10–14 kunda bir marta.",
+      dosageCy:
+        "VERTIMEK: 1 ml ni 5 litr suvga eritib, 1 kv.m ga 0.5 litr eritma quyish. 10–14 кунда бир марта.",
+      time: "Soat 07:00–09:00",
+      timeCy: "Соат 07:00–09:00",
+    },
+    {
+      id: "p11",
+      name: "Bakteriyal chirishlik (Bacterial Soft Rot)",
+      nameCy: "Бактериял чиришлик (Bacterial Soft Rot)",
+      symptoms:
+        "Piyoz boshi ichida yumshoq, suvsimon, yoqimsiz hidli chirishlik. Tashqaridan sog' ko'rinadi. Nam issiq sharoitda va jarohatli boshlardan tarqaladi.",
+      symptomsCy:
+        "Пиёз boshi ichida yumshoq, suvsimon, ёқимсиз ҳidli chirishlik. Тashqaridan sog' ko'rinadi. Нам иссиқ шароитda tarqaladi.",
+      medicine: "MIS SULFAT (CuSO4) yoki FITOLAVIN (biologik)",
+      applicationType: "PURKASH",
+      dosage:
+        "MIS SULFAT: 20 g ni 10 litr suvga eritib purkang. Kasallik belgilarida, 7 kunda bir marta, 2 marta. Zararlangan boshlarni olib tashlang.",
+      dosageCy:
+        "МИС СУЛЬФАТ: 20 g ni 10 litr suvga eritib purkang. Kasallik belgilarida, 7 кунda бир марта, 2 марта.",
+      time: "Soat 07:00–09:00, quruq havoda",
+      timeCy: "Соат 07:00–09:00, қуруқ ҳавода",
+    },
+    {
+      id: "p12",
+      name: "Piyoz nematodasi (Stem Nematode — Ditylenchus dipsaci)",
+      nameCy: "Пиёз нематодаси (Stem Nematode — Ditylenchus dipsaci)",
+      symptoms:
+        "Patlar deformatsiyalanadi, bo'g'inlar shishadi. Piyoz boshi yumshoq, qatlami ajralib qoladi. Zararlangan o'simliklar zaif o'sadi yoki nobud bo'ladi.",
+      symptomsCy:
+        "Патlар деформatsiyalanadi, bo'g'inlar shishadi. Пиёз boshi yumshoq, qatlami ajralib qoladi.",
+      medicine: "NEMATOFAGIN BT (biologik) yoki tuproqni bug'lash",
+      applicationType: "OQIZISH",
+      dosage:
+        "NEMATOFAGIN: 5 litr/ga, ekishdan 2 hafta oldin tuproqqa qo'shing. Navbatli ekin almashlash: piyozni 4 yilda bir marta bir joyga eting.",
+      dosageCy:
+        "NEMATOFAGIN: 5 litr/ga, ekishdan 2 ҳафта oldin tупроқqa qo'shing. Navbatli ekin almashlash: piyozni 4 yilda bir marta bir joyga eting.",
+      time: "Ekishdan 2 hafta oldin",
+      timeCy: "Ekishdan 2 ҳафта oldin",
+    },
+    {
+      id: "p13",
+      name: "Alternarioz (Alternaria porri)",
+      nameCy: "Альтернариоз (Alternaria porri)",
+      symptoms:
+        "Patlarda oq markazli, to'q jigarrang hoshiyali yumaloq dog'lar. Dog' kattalashib, patlari quritadi. Quruq issiq havoda tez tarqaladi.",
+      symptomsCy:
+        "Патlarda оқ markazli, to'q jigarrang hoshiyali yumaloq doglar. Доғ катталашиб, патlarini quritadi.",
+      medicine: "SCORE 250 EC yoki TIRAM 80 WP",
+      applicationType: "PURKASH",
+      dosage:
+        "SCORE: 0.5 ml ni 5 litr suvga eritib purkang. 10 kunda bir marta, 2–3 marta takrorlang.",
+      dosageCy:
+        "SCORE: 0.5 ml ni 5 litr suvga eritib purkang. 10 кунда бир марта, 2–3 марта такрорланг.",
+      time: "Soat 06:00–08:00 yoki 18:00 dan keyin",
+      timeCy: "Соат 06:00–08:00 ёки 18:00 дан кейин",
+    },
+    {
+      id: "p14",
+      name: "Saprolegnioz (Saprolegnia)",
+      nameCy: "Сапролегниоз (Saprolegnia)",
+      symptoms:
+        "Piyoz urug'i va maysalanayotgan o'simlikda oq ip-mog'or qoplama. Nam va salqin tuproqda ko'payadi. Ko'chatlar nobud bo'ladi.",
+      symptomsCy:
+        "Пиёз уруғи ва майсаlanayotgan o'simliqda oq ip-mog'or qoplama. Нам ва salqin tупроқda ko'payadi.",
+      medicine: "TIRAM 80 WP yoki MAXIM XL 035 FS",
+      applicationType: "OQIZISH",
+      dosage:
+        "Ekishdan oldin urug'ni MAXIM XL (5 ml / 100 g urug') bilan ishlov bering. TIRAM bilan tuproqni ham zararsizlantiring.",
+      dosageCy:
+        "Ekishdan oldin urug'ni MAXIM XL (5 ml / 100 g urug') bilan ishlov bering. TIRAM bilan tупроқni ҳам zararsizlantiring.",
+      time: "Ekishdan 1–2 kun oldin urug'ni ishlov berish",
+      timeCy: "Ekishdan 1–2 кун oldin уруğni ishlov berish",
+    },
+    {
+      id: "p15",
+      name: "Piyoz yolg'on pashsha (Eumerus)",
+      nameCy: "Пиёз ёлғон пашшаси (Eumerus)",
+      symptoms:
+        "Piyoz boshida chirigan qismlar, yoqimsiz hid. Ichida sariq-oq lichinkalar. Zararlangan boshlar saqlashga yaroqsiz. Asosan kuz yig'imi paytida muammo.",
+      symptomsCy:
+        "Пиёз boshida chirigan qismlar, ёқимсиз hid. Ichida sariқ-oq lichinkalar. Zararlangan boshlar saqlashga yaroqsiz.",
+      medicine: "DURSBAN 480 EC (Xlorpirrifos) yoki DIAZINON 60 EC",
+      applicationType: "OQIZISH",
+      dosage:
+        "DURSBAN: 2 ml ni 10 litr suvga eritib, tup asosiga quyish. Avgust-sentyabr oylarida, 2 marta.",
+      dosageCy:
+        "DURSBAN: 2 ml ni 10 litr suvga eritib, tup asosiga quyish. Avgust-sentyabr oylarida, 2 marta.",
+      time: "Soat 07:00–09:00, avgust-sentyabr oylarida",
+      timeCy: "Соат 07:00–09:00, август-сентябрь ойларида",
+    },
+  ],
 };
 
 export function getDiseasesByCrop(cropId: string): Disease[] {

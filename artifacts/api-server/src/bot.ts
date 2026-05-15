@@ -50,6 +50,7 @@ function getMainMenuKeyboard(lang: Lang) {
   return Markup.inlineKeyboard([
     [cropBtns[0], cropBtns[1]],
     [cropBtns[2], cropBtns[3]],
+    [cropBtns[4], cropBtns[5]],
     [Markup.button.callback(t(lang, "📅 Ekish taqvimi", "📅 Экиш тақвими"), "menu:calendar")],
     [
       Markup.button.callback(t(lang, "🧪 O'g'itlantirish", "🧪 Ўғитлантириш"), "menu:fertilizer"),
